@@ -17,8 +17,8 @@ pub fn init(dir: std.Io.Dir, allocator: std.mem.Allocator, options: Options) std
     };
 }
 
-pub fn deinit(self: *DirectoryWalker, io: std.Io) void {
-    self.inner.deinit(io);
+pub fn deinit(self: *DirectoryWalker) void {
+    self.inner.deinit();
 }
 
 pub fn next(self: *DirectoryWalker, io: std.Io) !?std.Io.Dir.Walker.Entry {

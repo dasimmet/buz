@@ -18,6 +18,7 @@ if (!src || !out) {
   process.exit(1);
 }
 
+rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(src, out, { recursive: true });
 

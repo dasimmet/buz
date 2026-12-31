@@ -23,7 +23,7 @@ pub fn init(
 }
 
 pub fn deinit(this: *Hardlinker) void {
-    this.walker.deinit(this.io);
+    this.walker.deinit();
 }
 
 pub fn link(this: *Hardlinker) OOM!sys.Maybe(void) {

@@ -452,7 +452,7 @@ pub const CreateCommand = struct {
                     .excluded_files = skip_files,
                     .excluded_directories = skip_dirs,
                 });
-                defer walker.deinit(ctx.io);
+                defer walker.deinit();
 
                 const FileCopier = struct {
                     pub fn copy(

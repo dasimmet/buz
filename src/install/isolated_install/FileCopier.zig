@@ -22,7 +22,7 @@ pub const FileCopier = struct {
     }
 
     pub fn deinit(this: *FileCopier) void {
-        this.walker.deinit(this.io);
+        this.walker.deinit();
     }
 
     pub fn copy(this: *FileCopier) sys.Maybe(void) {

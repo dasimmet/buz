@@ -349,7 +349,7 @@ pub fn resolveDeps(b: *Build) ?DepPkgs {
     const nodejs_headers = blk: {
         const run = b.addRunFile(bun_exe);
         run.addFileArg(b.path("src/build/apply-patches.ts"));
-        run.addDirectoryArg(nodejs.?.path(b.fmt("node-v{s}", .{zonRef(b, "nodejs_headers")})));
+        run.addDirectoryArg(nodejs.?.path(""));
         const out = run.addOutputDirectoryArg("nodejs-headers");
         run.addArgs(&.{ "--delete=include/node/openssl", "--delete=include/node/uv", "--delete=include/node/uv.h" });
         run.step.name = "strip nodejs bundled headers";
@@ -2323,6 +2323,9 @@ pub fn addLink(
             "--icf=safe",
             "--sort-section=name",
         });
+    }
+    if (std.fs.path.dirname(cxxrt.crt1)) |sys_lib_dir| {
+        run.addArg(b.fmt("-L{s}", .{sys_lib_dir}));
     }
     run.addArgs(&.{ "-L/usr/lib", "-L/lib", "-lc", "-lm", "-lpthread", "-ldl" });
 

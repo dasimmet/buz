@@ -382,7 +382,7 @@ pub const PackageInstall = struct {
         defer cached_package_dir.close(this.manager.io);
         var walker = DirectoryWalker.init(cached_package_dir, this.allocator, .{}) catch |err|
             return Result.fail(err, .opening_cache_dir, @errorReturnTrace());
-        defer walker.deinit(this.manager.io);
+        defer walker.deinit();
 
         const FileCopier = struct {
             pub fn copy(
@@ -484,7 +484,7 @@ pub const PackageInstall = struct {
 
         pub fn deinit(this: *@This()) void {
             this.subdir.close(this.io);
-            this.walker.deinit(this.io);
+            this.walker.deinit();
             this.cached_package_dir.close(this.io);
         }
     };
@@ -552,7 +552,7 @@ pub const PackageInstall = struct {
             .iterate = true,
             .access_sub_paths = true,
         }) catch |err| {
-            state.walker.deinit(io);
+            state.walker.deinit();
             state.cached_package_dir.close(io);
             return Result.fail(err, .opening_dest_dir, @errorReturnTrace());
         };

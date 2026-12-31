@@ -14,7 +14,7 @@ pub fn addModule(b: *Build, icu: *Build.Dependency) *Module {
     });
     generator.incremental = false;
     const run = b.addRunArtifact(generator);
-    run.addFileArg2(icu.path("icu/source/data/unidata/ppucd.txt"), .{});
+    run.addFileArg2(icu.path("source/data/unidata/ppucd.txt"), .{});
     const generated = run.addOutputFileArg2("unicode_tables.zig", .{});
 
     const tables = b.createModule(.{ .root_source_file = generated });
@@ -38,7 +38,7 @@ pub fn addModule(b: *Build, icu: *Build.Dependency) *Module {
         },
     });
     test_module.addAnonymousImport("grapheme_break_test", .{
-        .root_source_file = icu.path("icu/source/test/testdata/GraphemeBreakTest.txt"),
+        .root_source_file = icu.path("source/test/testdata/GraphemeBreakTest.txt"),
     });
     const tests = b.addTest(.{ .root_module = test_module });
     tests.incremental = false;
